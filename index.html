@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ikeja Chapel Media Team — Celebration Hub</title>
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- ===================================================
+       1. MEDIA TEAM LOGIN SCREEN
+       =================================================== -->
+  <div id="login-screen" class="screen active">
+    <div class="glass-panel login-card">
+      
+      <!-- Theme Switcher Pill -->
+      <div class="theme-selector-pill">
+        <button onclick="setTheme('light')" id="tl-light" class="theme-pill-btn">
+          <i class="fas fa-sun"></i> Light
+        </button>
+        <button onclick="setTheme('dark')" id="tl-dark" class="theme-pill-btn">
+          <i class="fas fa-moon"></i> Dark
+        </button>
+        <button onclick="setTheme('system')" id="tl-system" class="theme-pill-btn active">
+          <i class="fas fa-circle-half-stroke"></i> Auto
+        </button>
+      </div>
+
+      <img src="ycm-logo.png" alt="YCM Logo" class="login-logo">
+      <h1 class="login-title">Ikeja Chapel YCM</h1>
+      <p class="login-subtitle">Media Team Celebration Hub</p>
+
+      <div class="login-input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="login-password" placeholder="Enter Access Password..." class="login-input">
+      </div>
+      
+      <button class="login-btn" id="login-btn">
+        <i class="fas fa-arrow-right-to-bracket"></i> Access Dashboard
+      </button>
+      
+      <p class="login-error" id="login-error-msg"></p>
+
+      <a href="register.html" class="login-register-link">
+        <i class="fas fa-user-plus"></i> Member Registration Form
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       2. DASHBOARD MAIN SCREEN
+       =================================================== -->
+  <div id="dashboard-screen" class="screen">
+    
+    <!-- Dashboard Header -->
+    <header class="glass-panel dashboard-header">
+      <div class="header-brand">
+        <img src="ycm-logo.png" alt="YCM Logo">
+        <span>YCM Ikeja Chapel</span>
+      </div>
+      <div class="header-actions">
+        <span class="header-date" id="header-current-date"></span>
+        <button class="logout-btn" id="logout-btn">
+          <i class="fas fa-arrow-right-from-bracket"></i> Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tab Bar -->
+    <nav class="dashboard-nav">
+      <button class="nav-btn active" id="nav-btn-upcoming">
+        <i class="fas fa-bell"></i> Upcoming
+      </button>
+      <button class="nav-btn" id="nav-btn-graphics">
+        <i class="fas fa-palette"></i> Graphics Generator
+      </button>
+      <button class="nav-btn" id="nav-btn-members">
+        <i class="fas fa-users"></i> Members Directory
+      </button>
+      <button class="nav-btn" id="nav-btn-notifications">
+        <i class="fas fa-envelope-open-text"></i> Notifications
+      </button>
+      <button class="nav-btn" id="nav-btn-settings">
+        <i class="fas fa-sliders"></i> Settings
+      </button>
+    </nav>
+
+    <!-- Main Section Content -->
+    <main class="dashboard-main">
+
+      <!-- SECTION A: Upcoming Celebrations -->
+      <section id="section-upcoming" class="content-section active">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-bell"></i> Upcoming Celebrations</h2>
+          <button class="btn btn-secondary" id="btn-refresh-reminders">
+            <i class="fas fa-arrows-rotate"></i> Refresh
+          </button>
+        </div>
+        <div class="cards-grid" id="reminder-cards-container"></div>
+        <div class="glass-panel" id="no-reminders-state" style="display:none; text-align:center; padding: 60px 20px; color: var(--text-secondary);">
+          <i class="fas fa-calendar-check" style="font-size:48px; color: var(--brand); margin-bottom:16px;"></i>
+          <h3>All Clear! 🎉</h3>
+          <p style="margin-top:8px;">No members have birthdays or wedding anniversaries in the next 7 days.</p>
+        </div>
+      </section>
+
+      <!-- SECTION B: Graphics Generator [NEW] -->
+      <section id="section-graphics" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-palette"></i> Celebration Graphics Card Generator</h2>
+        </div>
+        <div class="generator-layout">
+          <!-- Canvas Panel -->
+          <div class="glass-panel canvas-preview-container">
+            <canvas id="card-canvas" width="1080" height="1080"></canvas>
+          </div>
+          <!-- Canvas Settings Controls -->
+          <div class="glass-panel generator-controls-box">
+            <div class="slider-group">
+              <label for="gen-member-select">Select Member Profile</label>
+              <select id="gen-member-select" class="sort-select" style="width:100%;"></select>
+            </div>
+            
+            <div class="gen-group-title">Templates</div>
+            <div class="template-picker">
+              <button class="template-btn active" data-template="royal-gold">Royal Gold</button>
+              <button class="template-btn" data-template="aurora-liquid">Liquid Aurora</button>
+              <button class="template-btn" data-template="confetti-splash">Confetti Splash</button>
+              <button class="template-btn" data-template="minimalist-portrait">Minimalist</button>
+            </div>
+            
+            <div class="gen-group-title">Layout Tuning</div>
+            <div class="editor-sliders">
+              <div class="slider-group">
+                <label>Photo Scale <span id="val-scale">1.0</span></label>
+                <input type="range" id="slider-scale" min="0.5" max="2.5" step="0.05" value="1.0">
+              </div>
+              <div class="slider-group">
+                <label>Photo Y-Position Offset <span id="val-yoffset">0</span></label>
+                <input type="range" id="slider-yoffset" min="-300" max="300" step="5" value="0">
+              </div>
+              <div class="slider-group">
+                <label>Photo X-Position Offset <span id="val-xoffset">0</span></label>
+                <input type="range" id="slider-xoffset" min="-300" max="300" step="5" value="0">
+              </div>
+              <div class="slider-group">
+                <label>Text Vertical Offset <span id="val-textoffset">0</span></label>
+                <input type="range" id="slider-textoffset" min="-200" max="200" step="5" value="0">
+              </div>
+              <div class="slider-group">
+                <label>Greeting Title</label>
+                <input type="text" id="gen-title-input" value="Happy Birthday!" class="settings-input">
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-download-card" style="margin-top:16px;">
+              <i class="fas fa-download"></i> Download High-Res (JPG)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION C: Members Directory -->
+      <section id="section-members" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-users"></i> Members Directory</h2>
+          <button class="btn btn-primary" id="btn-add-member">
+            <i class="fas fa-plus"></i> Add Member
+          </button>
+        </div>
+
+        <!-- Dashboard Stats Grid -->
+        <div class="stats-grid">
+          <div class="glass-panel stat-card active" id="stat-filter-all">
+            <i class="fas fa-users stat-icon"></i>
+            <div class="stat-number" id="stat-total-count">0</div>
+            <div class="stat-label">Total Directory</div>
+          </div>
+          <div class="glass-panel stat-card" id="stat-filter-birthdays">
+            <i class="fas fa-birthday-cake stat-icon"></i>
+            <div class="stat-number" id="stat-birthday-count">0</div>
+            <div class="stat-label">Birthdays</div>
+          </div>
+          <div class="glass-panel stat-card" id="stat-filter-anniversaries">
+            <i class="fas fa-heart stat-icon"></i>
+            <div class="stat-number" id="stat-anniversary-count">0</div>
+            <div class="stat-label">Anniversaries</div>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="controls-row">
+          <div class="search-wrapper">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="member-search-input" placeholder="Search members by name..." class="search-input">
+          </div>
+          <select id="member-sort-select" class="sort-select">
+            <option value="newest">Sort by: Date Added</option>
+            <option value="alpha">Sort by: Name (A-Z)</option>
+            <option value="position">Sort by: Position</option>
+          </select>
+        </div>
+
+        <!-- Members Grid -->
+        <div class="cards-grid" id="members-list-container"></div>
+      </section>
+
+      <!-- SECTION D: Notifications -->
+      <section id="section-notifications" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-envelope-open-text"></i> Notifications Log</h2>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-secondary" id="btn-mark-all-read">
+              <i class="fas fa-check-double"></i> Mark Read
+            </button>
+            <button class="btn btn-danger" id="btn-delete-all-notifications">
+              <i class="fas fa-trash-can"></i> Delete All
+            </button>
+          </div>
+        </div>
+        
+        <div class="cards-grid" id="notifications-list-container"></div>
+        
+        <div class="glass-panel" id="no-notifications-state" style="display:none; text-align:center; padding:60px 20px; color:var(--text-secondary);">
+          <i class="fas fa-bell-slash" style="font-size:48px; color:var(--text-muted); margin-bottom:16px;"></i>
+          <h3>No Registration Alerts</h3>
+          <p style="margin-top:8px;">New onboarding responses will appear here.</p>
+        </div>
+      </section>
+
+      <!-- SECTION E: Settings -->
+      <section id="section-settings" class="content-section">
+        <div class="section-header">
+          <h2 class="section-title"><i class="fas fa-sliders"></i> Settings & Connections</h2>
+        </div>
+        
+        <div class="settings-section-container">
+          <!-- Firebase Credentials Configuration Card -->
+          <div class="glass-panel settings-box">
+            <h3 class="settings-title"><i class="fab fa-google"></i> Database Connection (Hybrid Firestore)</h3>
+            <p class="settings-description">Link your live Cloud Firebase database directly below. Leave blank to run offline using browser LocalStorage.</p>
+            
+            <form id="settings-firebase-form">
+              <div class="settings-form-row">
+                <div class="settings-input-group">
+                  <label for="set-fb-apikey">Firebase API Key</label>
+                  <input type="password" id="set-fb-apikey" placeholder="AIzaSy..." class="settings-input">
+                </div>
+                <div class="settings-input-group">
+                  <label for="set-fb-projectid">Project ID</label>
+                  <input type="text" id="set-fb-projectid" placeholder="church-reminder-xxxx" class="settings-input">
+                </div>
+              </div>
+              <div class="settings-form-row">
+                <div class="settings-input-group">
+                  <label for="set-fb-authdomain">Auth Domain</label>
+                  <input type="text" id="set-fb-authdomain" placeholder="project.firebaseapp.com" class="settings-input">
+                </div>
+                <div class="settings-input-group">
+                  <label for="set-fb-storagebucket">Storage Bucket</label>
+                  <input type="text" id="set-fb-storagebucket" placeholder="project.appspot.com" class="settings-input">
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+                <span id="fb-connection-status" style="font-size:13px; font-weight:600; color:var(--danger);">
+                  <i class="fas fa-circle-xmark"></i> Local Database (Offline Mode)
+                </span>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-plug"></i> Connect & Save Credentials
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Onboarding Portal Link Sharing -->
+          <div class="glass-panel settings-box">
+            <h3 class="settings-title"><i class="fas fa-share-nodes"></i> Onboarding Registration Link</h3>
+            <p class="settings-description">Distribute this web link to members of Ikeja Chapel so they can upload profiles and celebration photos.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="btn-copy-registration-link">
+                <i class="fas fa-copy"></i> Copy Portal Link
+              </button>
+              <a href="register.html" target="_blank" class="btn btn-secondary" style="text-decoration:none;">
+                <i class="fas fa-eye"></i> Launch Registration Form
+              </a>
+            </div>
+          </div>
+
+          <!-- Reminder Setup Triggers -->
+          <div class="glass-panel settings-box">
+            <h3 class="settings-title"><i class="fas fa-clock"></i> Reminder Alert Triggers</h3>
+            <p class="settings-description">Set the day thresholds before upcoming events to show alerts in the dashboard.</p>
+            <div class="settings-checkbox-list">
+              <label class="settings-checkbox-item">
+                <input type="checkbox" id="set-remind-5" checked> Show alerts 5 days prior
+              </label>
+              <label class="settings-checkbox-item">
+                <input type="checkbox" id="set-remind-3" checked> Show alerts 3 days prior
+              </label>
+              <label class="settings-checkbox-item">
+                <input type="checkbox" id="set-remind-1" checked> Show alerts 1 day prior
+              </label>
+            </div>
+          </div>
+
+          <!-- Password Setup Change -->
+          <div class="glass-panel settings-box">
+            <h3 class="settings-title"><i class="fas fa-key"></i> Update Media Team Password</h3>
+            <p class="settings-description">Update the password required to view the Media Team Celebration Hub dashboard.</p>
+            <form id="settings-password-form">
+              <div class="settings-form-row">
+                <div class="settings-input-group">
+                  <label for="set-pass-old">Old Password</label>
+                  <input type="password" id="set-pass-old" placeholder="Old Password" class="settings-input">
+                </div>
+                <div class="settings-input-group">
+                  <label for="set-pass-new">New Password</label>
+                  <input type="password" id="set-pass-new" placeholder="Min 4 characters" class="settings-input">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-secondary" style="margin-top:12px;">
+                <i class="fas fa-lock-open"></i> Change Password
+              </button>
+            </form>
+          </div>
+
+          <!-- Backup JSON -->
+          <div class="glass-panel settings-box">
+            <h3 class="settings-title"><i class="fas fa-database"></i> Backup & Database Operations</h3>
+            <p class="settings-description">Download the complete database backup file in JSON format for offline restoration or migration.</p>
+            <button class="btn btn-secondary" id="btn-export-json">
+              <i class="fas fa-download"></i> Export Directory (JSON)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================
+       MODAL 1: ADD / EDIT MEMBER MODAL
+       =================================================== -->
+  <div id="member-form-modal" class="modal-overlay">
+    <div class="glass-panel modal-box">
+      <button class="modal-close-btn" id="btn-close-member-modal"><i class="fas fa-times"></i></button>
+      
+      <div class="modal-header">
+        <h2 class="modal-title" id="member-modal-title"><i class="fas fa-user-plus"></i> Add Directory Profile</h2>
+      </div>
+
+      <form id="modal-member-form">
+        <input type="hidden" id="modal-member-id">
+
+        <div class="form-group-title">Personal info</div>
+        <div class="form-group">
+          <label for="modal-name">Full Name *</label>
+          <input type="text" id="modal-name" required placeholder="Name" class="input-field">
+        </div>
+        <div class="form-group">
+          <label for="modal-phone">WhatsApp Number</label>
+          <input type="tel" id="modal-phone" placeholder="080XXXXXXXX" class="input-field">
+        </div>
+        <div class="form-group">
+          <label for="modal-email">Email Address</label>
+          <input type="email" id="modal-email" placeholder="email@address.com" class="input-field">
+        </div>
+        <div class="form-group">
+          <label for="modal-position">Church Position</label>
+          <select id="modal-position" class="input-field">
+            <option value="">— Select Position —</option>
+            <option value="President">President</option>
+            <option value="Vice-President">Vice-President</option>
+            <option value="Secretary">Secretary</option>
+            <option value="Asst.-Secretary">Asst.-Secretary</option>
+            <option value="Choir">Choir</option>
+            <option value="Media-Team">Media-Team</option>
+            <option value="Usher">Usher</option>
+            <option value="Welfare">Welfare</option>
+            <option value="Executive">Executive</option>
+            <option value="General Member">General Member</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="modal-state">State of Origin</label>
+          <input type="text" id="modal-state" placeholder="Ogun, Abia, etc." class="input-field">
+        </div>
+
+        <div class="form-group-title">Birthday Milestone</div>
+        <div class="form-group">
+          <label for="modal-birthday">Date of Birth</label>
+          <input type="date" id="modal-birthday" class="input-field">
+        </div>
+
+        <div class="form-group-title">Wedding Anniversary Milestone</div>
+        <div class="form-group">
+          <label for="modal-anniversary">Anniversary Date</label>
+          <input type="date" id="modal-anniversary" class="input-field">
+        </div>
+        <div class="form-group">
+          <label for="modal-spouse">Spouse's Name</label>
+          <input type="text" id="modal-spouse" placeholder="Spouse Full Name" class="input-field">
+        </div>
+
+        <button type="submit" class="submit-btn" style="margin-top:20px;">
+          <i class="fas fa-floppy-disk"></i> Save Member Profile
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       MODAL 2: DETAIL VIEWER MODAL
+       =================================================== -->
+  <div id="details-viewer-modal" class="modal-overlay">
+    <div class="glass-panel modal-box">
+      <button class="modal-close-btn" id="btn-close-view-modal"><i class="fas fa-times"></i></button>
+      
+      <div class="modal-header">
+        <h2 class="modal-title"><i class="fas fa-circle-info"></i> Member Details</h2>
+      </div>
+
+      <div class="view-avatar-wrapper">
+        <div id="view-avatar-container">
+          <div class="member-avatar-fallback"><i class="fas fa-user"></i></div>
+        </div>
+        <h3 class="view-name" id="view-name">Member Name</h3>
+        <span class="member-position-tag" id="view-position-tag" style="font-size:12px; padding:4px 10px;">General Member</span>
+      </div>
+
+      <div class="view-details-list">
+        <div class="view-details-item">
+          <i class="fab fa-whatsapp"></i>
+          <span id="view-phone-txt">N/A</span>
+        </div>
+        <div class="view-details-item">
+          <i class="fas fa-envelope"></i>
+          <span id="view-email-txt">N/A</span>
+        </div>
+        <div class="view-details-item">
+          <i class="fas fa-map-pin"></i>
+          <span>Origin State: <strong id="view-state-txt">N/A</strong></span>
+        </div>
+        <div class="view-details-item">
+          <i class="fas fa-birthday-cake"></i>
+          <span>Birthday Date: <strong id="view-birthday-txt">N/A</strong></span>
+        </div>
+        <div class="view-details-item">
+          <i class="fas fa-heart"></i>
+          <span>Anniversary Wedding: <strong id="view-anniversary-txt">N/A</strong></span>
+        </div>
+        <div class="view-details-item" id="view-spouse-row" style="display:none;">
+          <i class="fas fa-user-friends"></i>
+          <span>Spouse: <strong id="view-spouse-txt">N/A</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       TOAST ALERTS SYSTEM
+       =================================================== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Client JavaScript -->
+  <script type="module" src="src/app.js"></script>
+
+  <!-- UX Initial theme state script -->
+  <script>
+    (function() {
+      const activeTheme = localStorage.getItem("ycmTheme") || "system";
+      document.documentElement.setAttribute("data-theme", activeTheme);
+    })();
+  </script>
+</body>
+</html>

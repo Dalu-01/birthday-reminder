@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ikeja Chapel Media Team — Member Registration</title>
+  <meta name="description" content="Register your birthday or anniversary milestone with the Ikeja Chapel YCM Media Team.">
+  <link rel="stylesheet" href="src/register.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="reg-body">
+
+  <!-- ===================================================
+       ONBOARDING FORM SCREEN
+       =================================================== -->
+  <div id="form-screen" class="reg-screen active">
+    <div class="reg-container">
+      
+      <!-- Form Header -->
+      <div class="reg-header">
+        <img src="ycm-logo.png" alt="YCM Logo" class="reg-logo">
+        <h1 class="reg-title">YCM Ikeja Chapel Media</h1>
+        <p class="reg-subtitle">Birthday & Anniversary Registry</p>
+        <p class="reg-desc">Complete your profile to assist the Media Team in celebrating you!</p>
+      </div>
+
+      <!-- Step Progress Bar -->
+      <div class="progress-container" id="progress-bar">
+        <div class="progress-step active" id="step-1">
+          <div class="step-dot">1</div>
+          <span>Info</span>
+        </div>
+        <div class="step-line" id="line-1"></div>
+        <div class="progress-step" id="step-2">
+          <div class="step-dot">2</div>
+          <span>Event</span>
+        </div>
+        <div class="step-line" id="line-2"></div>
+        <div class="progress-step" id="step-3">
+          <div class="step-dot">3</div>
+          <span>Details</span>
+        </div>
+        <div class="step-line" id="line-3"></div>
+        <div class="progress-step" id="step-4">
+          <div class="step-dot">4</div>
+          <span>Submit</span>
+        </div>
+      </div>
+
+      <!-- Form Content -->
+      <form id="registration-form" novalidate>
+        
+        <!-- SECTION 1: Personal Info -->
+        <div class="form-section" id="section-personal-info">
+          <h3 class="form-section-title">
+            <i class="fas fa-user"></i> Personal Details
+            <span class="section-check" id="check-info"><i class="fas fa-check"></i></span>
+          </h3>
+
+          <div class="form-group">
+            <label for="reg-name">Full Name <span class="req">*</span></label>
+            <input type="text" id="reg-name" placeholder="Firstname Lastname" required autocomplete="name" class="input-field">
+            <span class="field-error-msg" id="err-name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-phone">WhatsApp Number <span class="req">*</span></label>
+            <div class="phone-input-wrapper" id="phone-input-wrapper">
+              <span class="phone-prefix-text">+234</span>
+              <input type="tel" id="reg-phone" placeholder="8012345678" required autocomplete="tel" class="input-field">
+            </div>
+            <span class="field-error-msg" id="err-phone"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email Address <span class="opt">(optional)</span></label>
+            <input type="email" id="reg-email" placeholder="you@example.com" autocomplete="email" class="input-field">
+            <span class="field-error-msg" id="err-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-state">State of Origin <span class="req">*</span></label>
+            <select id="reg-state" required class="input-field">
+              <option value="">— Select State —</option>
+              <option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option>
+              <option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option>
+              <option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option>
+              <option>Ekiti</option><option>Enugu</option><option>FCT (Abuja)</option><option>Gombe</option>
+              <option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option>
+              <option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option>
+              <option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option>
+              <option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option>
+              <option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option>
+              <option>Zamfara</option>
+            </select>
+            <span class="field-error-msg" id="err-state"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-position">Church Position <span class="req">*</span></label>
+            <select id="reg-position" required class="input-field">
+              <option value="">— Select Position —</option>
+              <option value="President">President</option>
+              <option value="Vice-President">Vice-President</option>
+              <option value="Secretary">Secretary</option>
+              <option value="Asst.-Secretary">Asst.-Secretary</option>
+              <option value="Choir">Choir</option>
+              <option value="Media-Team">Media-Team</option>
+              <option value="Usher">Usher</option>
+              <option value="Welfare">Welfare</option>
+              <option value="Executive">Executive</option>
+              <option value="General Member">General Member</option>
+            </select>
+            <span class="field-error-msg" id="err-position"></span>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Event Toggle -->
+        <div class="form-section">
+          <h3 class="form-section-title"><i class="fas fa-gift"></i> Milestone Celebration</h3>
+          <div class="event-toggle-row">
+            <button type="button" id="btn-birthday" class="event-toggle-btn active">
+              <i class="fas fa-birthday-cake"></i> Birthday
+            </button>
+            <button type="button" id="btn-anniversary" class="event-toggle-btn">
+              <i class="fas fa-heart"></i> Anniversary
+            </button>
+          </div>
+          <input type="hidden" id="reg-event-type" value="birthday">
+        </div>
+
+        <!-- SECTION 3: Birthday Celebration Details -->
+        <div class="form-section" id="birthday-fields-container">
+          <h3 class="form-section-title">
+            <i class="fas fa-birthday-cake"></i> Birthday Details
+            <span class="section-check" id="check-bday"><i class="fas fa-check"></i></span>
+          </h3>
+          
+          <div class="form-group">
+            <label for="reg-dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="reg-dob" required class="input-field">
+            <span class="field-error-msg" id="err-dob"></span>
+          </div>
+
+          <div class="form-group">
+            <label>Upload Celebration Photos <span class="req">*</span> <span class="opt">(Max 3 photos, 5MB each)</span></label>
+            <div class="photo-dropzone" id="birthday-dropzone">
+              <i class="fas fa-cloud-arrow-up"></i>
+              <p class="photo-dropzone-title">Click or Drag & Drop Photos</p>
+              <span class="photo-dropzone-desc">JPG, PNG, WEBP</span>
+            </div>
+            <input type="file" id="birthday-photos-input" accept="image/*" multiple class="hidden">
+            <div class="photo-previews-grid" id="birthday-previews-container"></div>
+            <span class="field-error-msg" id="err-photos"></span>
+          </div>
+        </div>
+
+        <!-- SECTION 4: Anniversary Celebration Details (Hidden Initially) -->
+        <div class="form-section hidden" id="anniversary-fields-container">
+          <h3 class="form-section-title">
+            <i class="fas fa-heart"></i> Anniversary Details
+            <span class="section-check" id="check-anni"><i class="fas fa-check"></i></span>
+          </h3>
+
+          <div class="form-group">
+            <label for="reg-anniversary-date">Wedding Anniversary Date <span class="req">*</span></label>
+            <input type="date" id="reg-anniversary-date" class="input-field">
+            <span class="field-error-msg" id="err-anniversary-date"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-spouse">Spouse's Full Name <span class="req">*</span></label>
+            <input type="text" id="reg-spouse" placeholder="Spouse Name" class="input-field">
+            <span class="field-error-msg" id="err-spouse"></span>
+          </div>
+
+          <div class="form-group">
+            <label>Upload Couple Celebration Photo <span class="req">*</span> <span class="opt">(Max 1 photo, 5MB)</span></label>
+            <div class="photo-dropzone" id="couple-dropzone">
+              <i class="fas fa-cloud-arrow-up"></i>
+              <p class="photo-dropzone-title">Click or Drag & Drop Couple Photo</p>
+              <span class="photo-dropzone-desc">JPG, PNG, WEBP</span>
+            </div>
+            <input type="file" id="couple-photo-input" accept="image/*" class="hidden">
+            <div class="photo-previews-grid" id="couple-preview-container"></div>
+            <span class="field-error-msg" id="err-couple-photo"></span>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <button type="submit" class="submit-btn" id="submit-btn">
+          <i class="fas fa-paper-plane" id="submit-icon"></i>
+          <span id="submit-text">Submit Registration</span>
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       SUCCESS SCREEN
+       =================================================== -->
+  <div id="success-screen" class="reg-screen">
+    <div class="reg-container success-card">
+      <span class="success-icon">🎉</span>
+      <h2 class="success-title">Profile Registered!</h2>
+      <p class="success-desc">Thank you! Your details and media have been logged. The media team has been notified and will prepare your celebration banners closer to the date.</p>
+      
+      <div class="success-pills" id="success-summary-pills"></div>
+      
+      <button class="submit-btn" onclick="resetForm()">
+        <i class="fas fa-plus"></i> Register Another Member
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       LOADING OVERLAY
+       =================================================== -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p class="loading-title">Processing Registration</p>
+    <p class="loading-desc">Uploading profile images. Please do not close this window.</p>
+  </div>
+
+  <!-- App logic imports -->
+  <script type="module" src="src/register.js"></script>
+
+  <!-- Interactive UX Helper Script -->
+  <script>
+    // Live validation & checkmark checks
+    function checkPersonalInfo() {
+      const name = document.getElementById("reg-name").value.trim();
+      const phone = document.getElementById("reg-phone").value.trim();
+      const state = document.getElementById("reg-state").value;
+      const pos = document.getElementById("reg-position").value;
+      
+      const isValid = name && phone && state && pos;
+      document.getElementById("check-info").classList.toggle("visible", !!isValid);
+      updateProgress();
+    }
+    
+    function checkBirthdayInfo() {
+      const dob = document.getElementById("reg-dob").value;
+      const previewCount = document.getElementById("birthday-previews-container").childElementCount;
+      const isValid = dob && previewCount > 0;
+      document.getElementById("check-bday").classList.toggle("visible", !!isValid);
+      updateProgress();
+    }
+    
+    function checkAnniversaryInfo() {
+      const date = document.getElementById("reg-anniversary-date").value;
+      const spouse = document.getElementById("reg-spouse").value.trim();
+      const previewCount = document.getElementById("couple-preview-container").childElementCount;
+      const isValid = date && spouse && previewCount > 0;
+      document.getElementById("check-anni").classList.toggle("visible", !!isValid);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const infoDone = document.getElementById("check-info").classList.contains("visible");
+      const eventType = document.getElementById("reg-event-type").value;
+      const detailsDone = eventType === "birthday"
+        ? document.getElementById("check-bday").classList.contains("visible")
+        : document.getElementById("check-anni").classList.contains("visible");
+
+      // Set steps visual states
+      setStepState(1, infoDone ? "done" : "active");
+      setLineState(1, infoDone);
+      
+      setStepState(2, infoDone ? (detailsDone ? "done" : "active") : "");
+      setLineState(2, detailsDone);
+      
+      setStepState(3, detailsDone ? "done" : (infoDone ? "active" : ""));
+      setLineState(3, detailsDone);
+      
+      setStepState(4, detailsDone ? "active" : "");
+    }
+
+    function setStepState(num, state) {
+      const step = document.getElementById("step-" + num);
+      step.classList.remove("active", "done");
+      if (state) step.classList.add(state);
+    }
+    
+    function setLineState(num, done) {
+      const line = document.getElementById("line-" + num);
+      if (line) line.classList.toggle("done", done);
+    }
+
+    // Bind event validation listeners
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("reg-name").addEventListener("input", checkPersonalInfo);
+      document.getElementById("reg-phone").addEventListener("input", checkPersonalInfo);
+      document.getElementById("reg-state").addEventListener("change", checkPersonalInfo);
+      document.getElementById("reg-position").addEventListener("change", checkPersonalInfo);
+      
+      document.getElementById("reg-dob").addEventListener("input", checkBirthdayInfo);
+      document.getElementById("reg-anniversary-date").addEventListener("input", checkAnniversaryInfo);
+      document.getElementById("reg-spouse").addEventListener("input", checkAnniversaryInfo);
+      
+      // WhatsApp Phone Prefix Toggle
+      const phoneInput = document.getElementById("reg-phone");
+      const phoneWrapper = document.getElementById("phone-input-wrapper");
+      
+      phoneInput.addEventListener("focus", () => {
+        phoneWrapper.classList.add("show-prefix");
+      });
+      phoneInput.addEventListener("blur", () => {
+        if (!phoneInput.value) {
+          phoneWrapper.classList.remove("show-prefix");
+        }
+        checkPersonalInfo();
+      });
+    });
+  </script>
+</body>
+</html>
